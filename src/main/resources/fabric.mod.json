@@ -3,12 +3,16 @@
   "id": "pocketpal",
   "version": "${version}",
   "name": "Pocket Pal",
-  "description": "A little pet friend that follows you around the world. It only exists on your screen, so it works on any server and nobody else can see it. Press Y to change pets, U to hide or show it.",
-  "authors": ["Pocket Pal Team"],
+  "description": "A little pet friend that follows you around the world. It only exists on your screen, so it works on any server and nobody else can see it. Y changes pet, I changes its skin, U hides or shows it.",
+  "authors": [
+    "Pocket Pal Team"
+  ],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.pocketpal.client.PocketPalClient"]
+    "client": [
+      "com.pocketpal.client.PocketPalClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.19.3",
