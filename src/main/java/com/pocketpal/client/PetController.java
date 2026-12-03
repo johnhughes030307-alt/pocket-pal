@@ -83,6 +83,7 @@ final class PetController {
         if (e == null) return;
 
         e.setId(PET_ID);
+        PetSkins.apply(e, petType, level);
         e.setNoGravity(true);
         e.setSilent(!cfg.sounds);
         e.setInvulnerable(true);
