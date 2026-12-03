@@ -4,31 +4,36 @@ import net.minecraft.world.entity.EntityType;
 
 /** Every pet you can pick. Flying pets hover by your shoulder; the rest walk beside you. */
 enum PetType {
-    ALLAY("Allay", EntityType.ALLAY, true),
-    CAT("Cat", EntityType.CAT, false),
-    FOX("Fox", EntityType.FOX, false),
-    PARROT("Parrot", EntityType.PARROT, true),
-    AXOLOTL("Axolotl", EntityType.AXOLOTL, false),
-    FROG("Frog", EntityType.FROG, false),
-    BEE("Bee", EntityType.BEE, true),
-    WOLF("Wolf Pup", EntityType.WOLF, false),
-    RABBIT("Bunny", EntityType.RABBIT, false),
-    PANDA("Baby Panda", EntityType.PANDA, false),
-    SNIFFER("Snifflet", EntityType.SNIFFER, false),
-    ARMADILLO("Armadillo", EntityType.ARMADILLO, false),
-    OCELOT("Ocelot", EntityType.OCELOT, false),
-    CHICKEN("Chick", EntityType.CHICKEN, false),
-    PIG("Piglet", EntityType.PIG, false),
-    TURTLE("Turtle", EntityType.TURTLE, false);
+    ALLAY("Allay", "minecraft:allay", true),
+    CAT("Cat", "minecraft:cat", false),
+    FOX("Fox", "minecraft:fox", false),
+    PARROT("Parrot", "minecraft:parrot", true),
+    AXOLOTL("Axolotl", "minecraft:axolotl", false),
+    FROG("Frog", "minecraft:frog", false),
+    BEE("Bee", "minecraft:bee", true),
+    WOLF("Wolf Pup", "minecraft:wolf", false),
+    RABBIT("Bunny", "minecraft:rabbit", false),
+    PANDA("Baby Panda", "minecraft:panda", false),
+    SNIFFER("Snifflet", "minecraft:sniffer", false),
+    ARMADILLO("Armadillo", "minecraft:armadillo", false),
+    OCELOT("Ocelot", "minecraft:ocelot", false),
+    CHICKEN("Chick", "minecraft:chicken", false),
+    PIG("Piglet", "minecraft:pig", false),
+    TURTLE("Turtle", "minecraft:turtle", false);
 
     final String displayName;
-    final EntityType<?> type;
+    final String entityId;
     final boolean flying;
 
-    PetType(String displayName, EntityType<?> type, boolean flying) {
+    PetType(String displayName, String entityId, boolean flying) {
         this.displayName = displayName;
-        this.type = type;
+        this.entityId = entityId;
         this.flying = flying;
+    }
+
+    /** Looks the mob type up by its id, e.g. "minecraft:allay". */
+    EntityType<?> type() {
+        return EntityType.byString(entityId).orElse(null);
     }
 
     static PetType fromName(String name) {
