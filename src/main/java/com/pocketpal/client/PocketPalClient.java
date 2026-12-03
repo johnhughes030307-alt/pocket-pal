@@ -26,6 +26,7 @@ public final class PocketPalClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(id("pocketpal"));
     private static KeyMapping nextPetKey;
     private static KeyMapping toggleKey;
+    private static KeyMapping skinKey;
 
     private static String toastText = "";
     private static long toastUntil = 0L;
@@ -42,6 +43,8 @@ public final class PocketPalClient implements ClientModInitializer {
                 "key.pocketpal.next_pet", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Y, CATEGORY));
         toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.pocketpal.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U, CATEGORY));
+        skinKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.pocketpal.next_skin", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_I, CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(PocketPalClient::onTick);
         HudElementRegistry.addLast(id("toast"), PocketPalClient::drawToast);
@@ -55,7 +58,19 @@ public final class PocketPalClient implements ClientModInitializer {
             cfg.pet = next.name();
             PalConfig.save();
             PetController.respawn();
-            toast("Your pal is now: " + next.displayName);
+            String skinNow = PetSkins.current(next);
+            toast("Your pal is now: " + next.displayName
+                    + (skinNow.isEmpty() ? "" : " (" + PetSkins.pretty(skinNow) + ")"));
+        }
+        while (skinKey.consumeClick()) {
+            PetType type = PetType.fromName(cfg.pet);
+            String skin = PetSkins.cycle(type);
+            if (skin.isEmpty()) {
+                toast(type.displayName + " only has one look");
+            } else {
+                PetController.respawn();
+                toast(type.displayName + " skin: " + skin);
+            }
         }
         while (toggleKey.consumeClick()) {
             cfg.visible = !cfg.visible;
