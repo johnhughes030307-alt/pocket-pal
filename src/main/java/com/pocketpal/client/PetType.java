@@ -1,5 +1,7 @@
 package com.pocketpal.client;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
 /** Every pet you can pick. Flying pets hover by your shoulder; the rest walk beside you. */
@@ -33,7 +35,11 @@ enum PetType {
 
     /** Looks the mob type up by its id, e.g. "minecraft:allay". */
     EntityType<?> type() {
-        return EntityType.byString(entityId).orElse(null);
+        for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
+            Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(t);
+            if (key != null && key.toString().equals(entityId)) return t;
+        }
+        return null;
     }
 
     static PetType fromName(String name) {
