@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pocketpal",
+  "version": "${version}",
+  "name": "Pocket Pal",
+  "description": "A little pet friend that follows you around the world. It only exists on your screen, so it works on any server and nobody else can see it. Press Y to change pets, U to hide or show it.",
+  "authors": ["Pocket Pal Team"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.pocketpal.client.PocketPalClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
