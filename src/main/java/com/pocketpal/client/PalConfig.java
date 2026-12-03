@@ -7,6 +7,8 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 import net.fabricmc.loader.api.FabricLoader;
 
 /** Settings in .minecraft/config/pocketpal.json (saved when you press a Pocket Pal key). */
@@ -22,6 +24,8 @@ public final class PalConfig {
     public boolean sounds = false;
     /** Little hearts and sparkles. */
     public boolean particles = true;
+    /** Chosen look for each pet, e.g. "CAT": "siamese". */
+    public Map<String, String> skins = new HashMap<>();
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static PalConfig instance = new PalConfig();
@@ -45,6 +49,7 @@ public final class PalConfig {
             }
         }
         if (instance.name == null) instance.name = "";
+        if (instance.skins == null) instance.skins = new HashMap<>();
         save();
     }
 
