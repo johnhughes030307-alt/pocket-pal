@@ -10,6 +10,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 
@@ -76,7 +77,9 @@ final class PetController {
 
     private static void spawn(ClientLevel level, LocalPlayer player, PalConfig cfg) {
         petType = PetType.fromName(cfg.pet);
-        Entity e = petType.type.create(level, EntitySpawnReason.LOAD);
+        EntityType<?> type = petType.type();
+        if (type == null) return;
+        Entity e = type.create(level, EntitySpawnReason.LOAD);
         if (e == null) return;
 
         e.setId(PET_ID);
